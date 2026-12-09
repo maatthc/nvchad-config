@@ -85,3 +85,23 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+-- Toggle TODO tasks in a markdown file
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "markdown",
+	callback = function(ev)
+		vim.keymap.set("n", "<leader>tt", function()
+			local line = vim.api.nvim_get_current_line()
+
+			if line:match("%[%s%]") then
+				line = line:gsub("%[%s%]", "[x]", 1)
+			elseif line:match("%[[xX]%]") then
+				line = line:gsub("%[[xX]%]", "[ ]", 1)
+			else
+				return
+			end
+
+			vim.api.nvim_set_current_line(line)
+		end, { buffer = ev.buf, desc = "Toggle MarkDown task" })
+	end,
+})
