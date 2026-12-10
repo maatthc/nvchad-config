@@ -113,8 +113,16 @@ return {
 		dependencies = {
 			{ "hrsh7th/cmp-cmdline" },
 		},
-		opts = function()
+		opts = function(_, opts)
 			local cmp = require("cmp")
+
+			opts.mapping["<CR>"] = cmp.config.disable
+			-- Map Shift+Enter to accept the suggestion
+			opts.mapping["<S-CR>"] = cmp.mapping.confirm({
+				behavior = cmp.ConfirmBehavior.Insert,
+				select = true,
+			})
+
 			cmp.setup.cmdline({ "/", "?" }, {
 				completion = { completeopt = "menu,menuone,noselect" },
 				mapping = cmp.mapping.preset.cmdline(),
@@ -136,6 +144,7 @@ return {
 					},
 				}),
 			})
+			return opts
 		end,
 	},
 
