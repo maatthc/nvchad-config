@@ -32,7 +32,7 @@ autocmd("BufReadPost", {
 -- Highlight yanked text
 autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end,
 	group = group,
 })
