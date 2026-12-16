@@ -39,6 +39,16 @@ map("n", "<leader>tp", function()
 	vim.cmd("LLMToggleAutoSuggest")
 end, { desc = "Ai suggestions Toggle" })
 
+vim.keymap.set("n", "<leader>tq", function()
+	local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	local cursors = vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, {})
+	if #cursors > 0 then
+		vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+	else
+		vim.cmd("normal! gQ")
+	end
+end, { desc = "Toggle multicursors" })
+
 -- predictive_tap_hold(QMK keyboard) is sending it for 's' and 'l', probably other keys are having similar issues
 map({ "n", "v", "i", "c", "o" }, "<M-F23>", "<nop>")
 
