@@ -105,3 +105,10 @@ vim.api.nvim_create_autocmd("FileType", {
 		end, { buffer = ev.buf, desc = "Toggle MarkDown task" })
 	end,
 })
+
+-- Disable auformatting when entering 'o', for better comments
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function()
+		vim.opt_local.formatoptions:remove("o")
+	end,
+})
