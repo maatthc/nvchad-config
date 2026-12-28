@@ -82,7 +82,6 @@ return {
 	},
 
 	{
-		-- "huggingface/llm.nvim",
 		"maatthc/fork-llm.nvim",
 		event = "VeryLazy",
 		opts = require("configs.llm-ai-completion"),
