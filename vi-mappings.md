@@ -85,6 +85,15 @@ indentation ii, ai, aI, (iI) restOfIndentation R greedyOuterIndentation ag/ig su
 
 In insert mode: <https://neovim.io/doc/user/quickref.html#Q_ss>
 
+Crtl+s : Show LSP signatures <https://neovim.io/doc/user/lsp.html#lsp-signature-help>
+Crtl+o : Run any normal motion, e.g. 'zz' (center page), 'p' (paste), 'u' (undo), '.' (repete), etc
+Crtl+a : Re-enter text
+Crtl+w : Delete word behind cursor
+Crtl+u : Delete all word behind cursor
+Crtl+e : Go to the end of the line
+Crtl+T : Indentation Increase
+Crtl+D : Indentation Decrease
+
 ### Registers
 
 Paste from clipboard: Ctrl + r + Register name Paste whatever you entered in insert mode last time: Ctrl + a
