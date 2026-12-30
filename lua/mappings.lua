@@ -17,6 +17,9 @@ require("gitsigns_mappings")
 vim.keymap.set({ "n", "i", "v" }, "<S-Insert>", "<C-R>+", { noremap = true })
 
 -- Telescope
+map("n", "<leader>fm", function()
+	require("telescope.builtin").man_pages({ sections = { "ALL" } })
+end, { desc = "Find All Man Pages" })
 map("n", "<space><space>", "<cmd>Telescope find_files<cr>", { desc = "telescope find files " })
 map("n", "<leader>fM", "<cmd>Telescope marks<CR>", { desc = "telescope find marks" })
 map("n", "<leader>fd", "<cmd>Telescope terms<CR>", { desc = "telescope pick hidden term" })
@@ -83,10 +86,10 @@ end, { desc = "Spell check Toggle " })
 
 -- Terminal splitting and resizing: mrjones2014/smart-splits.nvim
 -- Comment out to test : used by'mini.move'
--- map("n", "<A-h>", require("smart-splits").resize_left)
--- map("n", "<A-j>", require("smart-splits").resize_down)
--- map("n", "<A-k>", require("smart-splits").resize_up)
--- map("n", "<A-l>", require("smart-splits").resize_right)
+-- map("n", "<M-h>", require("smart-splits").resize_left)
+-- map("n", "<M-j>", require("smart-splits").resize_down)
+-- map("n", "<M-k>", require("smart-splits").resize_up)
+-- map("n", "<M-l>", require("smart-splits").resize_right)
 map({ "n", "t" }, "<C-h>", require("smart-splits").move_cursor_left)
 map({ "n", "t" }, "<C-j>", require("smart-splits").move_cursor_down)
 map({ "n", "t" }, "<C-k>", require("smart-splits").move_cursor_up)
@@ -115,4 +118,7 @@ end, { desc = "LSP diagnostic Toggle" })
 -- Delete comments: Done with ./autocmds.lua
 --
 -- Delete full word that is befor the cursor with Crtl+Backspace
-map("i", "<C-BS>", "<C-w>", { noremap = true, desc = "Delete back word" })
+map({ "i", "c" }, "<C-BS>", "<C-w>", { noremap = true, desc = "Delete back word" })
+map({ "i", "c" }, "<C-H>", "<C-w>", { noremap = true, desc = "Delete back word" })
+
+map("n", "<leader>da", "<cmd>%delete _<cr>", { desc = "Delete all buffer content" })
