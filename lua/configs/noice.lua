@@ -26,5 +26,11 @@ return {
 				replace = false,
 			},
 		},
+		{
+			filter = {
+				find = "%[LLM%]",
+			},
+			opts = { skip = true },
+		},
 	},
 }
