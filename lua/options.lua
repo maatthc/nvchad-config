@@ -1,6 +1,9 @@
 require("nvchad.options")
 local o = vim.o
 
+o.ignorecase = true
+o.smartcase = true
+
 vim.diagnostic.config({
 	virtual_lines = { current_line = true },
 })
