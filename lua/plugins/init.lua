@@ -68,6 +68,9 @@ return {
 				"python",
 				"regex",
 				"bash",
+				"markdown",
+				"markdown_inline",
+				"make",
 			},
 			textobjects = require("configs.treesitter-textobjects"),
 		},
@@ -107,44 +110,70 @@ return {
 	},
 
 	{
-		"hrsh7th/nvim-cmp",
-		lazy = false,
-		dependencies = {
-			{ "hrsh7th/cmp-cmdline" },
-		},
-		opts = function(_, opts)
-			local cmp = require("cmp")
-
-			opts.mapping["<CR>"] = cmp.config.disable
-			-- Map Shift+Enter to accept the suggestion
-			opts.mapping["<S-CR>"] = cmp.mapping.confirm({
-				behavior = cmp.ConfirmBehavior.Insert,
-				select = true,
-			})
-
-			cmp.setup.cmdline({ "/", "?" }, {
-				completion = { completeopt = "menu,menuone,noselect" },
-				mapping = cmp.mapping.preset.cmdline(),
-				sources = {
-					{ name = "buffer" },
+		"saghen/blink.cmp",
+		opts = {
+			keymap = {
+				preset = "default", -- or "super-tab" / "enter"
+				["<Up>"] = { "select_prev", "fallback" },
+				["<Down>"] = { "select_next", "fallback" },
+				-- ["<S-CR>"] = { "select_and_accept", "fallback" },
+			},
+			completion = {
+				ghost_text = { enabled = true },
+				list = {
+					selection = {
+						preselect = false,
+					},
 				},
-			})
-			cmp.setup.cmdline(":", {
-				completion = { completeopt = "menu,menuone,noselect" },
-				mapping = cmp.mapping.preset.cmdline(),
-				sources = cmp.config.sources({
-					{ name = "path" },
-				}, {
-					{
-						name = "cmdline",
-						option = {
-							ignore_cmds = { "Man", "!" },
+			},
+			cmdline = {
+				enabled = true,
+				keymap = {
+					preset = "cmdline",
+					["<Up>"] = { "select_prev", "fallback" },
+					["<Down>"] = { "select_next", "fallback" },
+					-- ["<S-CR>"] = { "select_and_accept", "fallback" },
+				},
+				completion = {
+					menu = {
+						auto_show = true,
+					},
+					list = {
+						selection = {
+							preselect = false,
 						},
 					},
-				}),
-			})
-			return opts
-		end,
+				},
+			},
+			sources = {
+				default = { "lsp", "path", "snippets", "buffer" },
+				providers = {
+					snippets = {
+						-- Ensure snippets aren't suppressed by keyword length or trigger rules
+						min_keyword_length = 0,
+						score_offset = 10,
+					},
+				},
+				-- Filter out items that don't match case when you type an uppercase letter
+				transform_items = function(ctx, items)
+					local line = ctx.line
+					local col = ctx.cursor[2]
+					-- Grab the current word being typed before the cursor
+					local word = line:sub(1, col):match("[%w_]+$") or ""
+
+					-- If the typed word has no uppercase letters, keep everything (case-insensitive)
+					if not word:match("%u") then
+						return items
+					end
+
+					-- Otherwise, strictly keep only items that start with the exact typed prefix
+					return vim.tbl_filter(function(item)
+						local text = item.filterText or item.label
+						return vim.startswith(text, word)
+					end, items)
+				end,
+			},
+		},
 	},
 
 	-- Folding
@@ -155,7 +184,10 @@ return {
 			"kevinhwang91/promise-async",
 		},
 		opts = {
-			provider_selector = function()
+			provider_selector = function(bufnr, filetype, buftype)
+				if filetype == "markdown" then
+					return { "treesitter", "indent" }
+				end
 				return { "lsp", "indent" }
 			end,
 		},
@@ -163,11 +195,11 @@ return {
 
 	{
 		"kylechui/nvim-surround",
-		version = "^3.0.0", -- Use for stability; omit to use `main` branch for the latest features
+		version = "^4.0.0",
 		event = "VeryLazy",
-		config = function()
-			require("nvim-surround").setup({})
-		end,
+		-- config = function()
+		-- 	require("nvim-surround").setup({})
+		-- end,
 	},
 
 	{
@@ -218,7 +250,8 @@ return {
 				build = "./kitten/install_relative_resize.lua",
 				module = "smart-splits-backend-kitty",
 				opts = { -- Backend Configuration
-					-- password = 'secret',
+					-- provide_password_via_stdin = true,
+					-- password = "maat",
 				},
 			},
 		},
@@ -227,7 +260,6 @@ return {
 	-- File Navigation
 	{
 		"mikavilpas/yazi.nvim",
-		version = "*",
 		event = "VeryLazy",
 		dependencies = {
 			{ "nvim-lua/plenary.nvim", lazy = true },
@@ -285,7 +317,6 @@ return {
 	{
 		"nvim-mini/mini.move",
 		lazy = false,
-		version = "*",
 		config = function()
 			require("mini.move").setup({
 				mappings = {
