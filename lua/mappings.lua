@@ -122,3 +122,12 @@ map({ "i", "c" }, "<C-BS>", "<C-w>", { noremap = true, desc = "Delete back word"
 map({ "i", "c" }, "<C-H>", "<C-w>", { noremap = true, desc = "Delete back word" })
 
 map("n", "<leader>da", "<cmd>%delete _<cr>", { desc = "Delete all buffer content" })
+
+-- Surrounding
+vim.g.nvim_surround_no_normal_mappings = true
+vim.keymap.set("n", "ys", "<Plug>(nvim-surround-normal)")
+vim.keymap.set("n", "yss", "<Plug>(nvim-surround-normal-cur)")
+vim.keymap.set("n", "yS", "<Plug>(nvim-surround-normal-line)")
+vim.keymap.set("n", "ySS", "<Plug>(nvim-surround-normal-cur-line)")
+vim.keymap.set("n", "yc", "<Plug>(nvim-surround-change)")
+vim.keymap.set("n", "yd", "<Plug>(nvim-surround-delete)")

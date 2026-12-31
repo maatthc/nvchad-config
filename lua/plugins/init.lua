@@ -132,12 +132,9 @@ return {
 	},
 
 	{
-		"kylechui/nvim-surround",
+		"kylechui/nvim-surround", -- Check mappings
 		version = "^4.0.0",
 		event = "VeryLazy",
-		-- config = function()
-		-- 	require("nvim-surround").setup({})
-		-- end,
 	},
 
 	{
